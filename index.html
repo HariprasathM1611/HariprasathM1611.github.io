@@ -134,6 +134,7 @@ nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2p
 
 .gh{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:40px}
 .gh a{display:flex;flex-direction:column;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.gh a.dim{opacity:.35}
 .gh a:hover{border-color:var(--skyt);transform:translateY(-2px)}
 .gh strong{font:600 17px "Space Grotesk"}.gh span{font-size:13px;color:var(--skyt);font-weight:600}.gh p{margin:0;font-size:15px;color:var(--mut)}
 .more{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-top:48px}
@@ -184,7 +185,7 @@ footer .small{font-size:14px;color:#9fb0e0;margin-top:40px}
 
 <section id="skills" class="band soft"><div class="in">
  <h2>What I work with</h2>
- <p class="lead">Pick a skill to see where I've used it. The matching roles and projects light up below.</p>
+ <p class="lead">Pick a skill to see exactly where I've used it. The matching roles and projects light up below.</p>
  <p class="status" id="status" aria-live="polite"></p>
  <div class="groups" id="groups"></div>
 </div></section>
@@ -263,28 +264,28 @@ if(!reduce)document.querySelectorAll('.cnt').forEach(el=>{const to=+el.dataset.t
 
 const groups=[
  ['Languages',['Python','SQL','PySpark']],
- ['Pipelines & orchestration',['Airflow','Azure Data Factory','Databricks','Spark','Delta Lake','ETL / ELT']],
- ['AWS',['S3','Glue','Lambda','Athena','Redshift','QuickSight','CloudWatch']],
- ['Azure & warehousing',['Azure Data Lake','Snowflake','SQL Server']],
- ['Modelling',['Dimensional modelling','Star schema','SCD patterns','dbt']],
- ['Analytics & reporting',['Power BI','KPI reporting','Root-cause analysis','Looker (basic)']],
- ['Data quality',['Validation','Reconciliation','Lineage','Monitoring','Documentation']],
- ['Ways of working',['CI/CD','Docker','Terraform (basics)','Code review','Agile / Scrum','Mentoring']]
+ ['Pipelines & orchestration',['Azure Data Factory','Databricks','ETL / ELT','Lambda','CloudWatch']],
+ ['AWS',['S3','Glue','Athena','Redshift','QuickSight']],
+ ['Warehousing & modelling',['Azure Data Lake','Snowflake','dbt','Dimensional modelling','Star schema']],
+ ['Analytics & reporting',['Power BI','KPI reporting','Root-cause analysis','Data visualisation']],
+ ['Data quality',['Validation','Reconciliation','Monitoring','Documentation']],
+ ['Machine learning',['Machine learning','Deep learning']],
+ ['Ways of working',['Code review','Mentoring','Stakeholder reporting']]
 ];
 const jobs=[
- {w:'Jun 2025 – Nov 2026',r:'Data Analyst (Proxy)',c:'Amazon · LBA4 site, UK',tags:['SQL','Python','KPI reporting','Root-cause analysis','Validation','Reconciliation'],b:[
+ {w:'Jun 2025 – Nov 2026',r:'Data Analyst (Proxy)',c:'Amazon · LBA4 site, UK',tags:['SQL','Python','KPI reporting','Root-cause analysis','Validation','Reconciliation','Stakeholder reporting'],b:[
   'Tracked and reported daily operational metrics, giving site leaders a clear view of performance.',
   'Built recurring daily and weekly reports for shift and planning meetings, replacing ad hoc requests.',
   'Investigated inventory discrepancies by querying and reconciling data in SQL, and shared root causes with operations teams.',
   'Automated manual report preparation with SQL and Python, speeding up the daily reporting cycle.',
   'Applied validation and reconciliation checks so leaders could trust the numbers behind their decisions.']},
- {w:'Mar 2024 – Jun 2025',r:'Data Engineer (Remote)',c:'Samraj Constructions · Coimbatore',tags:['Azure Data Factory','Azure Data Lake','Databricks','Python','SQL','ETL / ELT','Dimensional modelling','Star schema','Monitoring','Power BI'],b:[
+ {w:'Mar 2024 – Jun 2025',r:'Data Engineer (Remote)',c:'Samraj Constructions · Coimbatore',tags:['Azure Data Factory','Azure Data Lake','Databricks','PySpark','Python','SQL','ETL / ELT','Dimensional modelling','Star schema','Reconciliation','Monitoring','Stakeholder reporting'],b:[
   'Architected Azure data pipelines consolidating project management, procurement and finance systems, improving reporting efficiency by <span class="hl">30%</span>.',
   'Built Python and SQL ETL for structured and semi-structured data: invoices, equipment logs, site progress reports and payroll.',
   'Designed dimensional models across multiple sites for budget, resource and timeline analytics.',
   'Implemented error handling, logging and monitoring to meet audit and financial reporting SLAs.',
   'Tuned pipeline performance, cutting processing costs and runtimes for high-volume workloads.']},
- {w:'Nov 2021 – Dec 2022',r:'Data Engineer',c:'Straive · Chennai',tags:['SQL','Python','ETL / ELT','SQL Server','Validation','Reconciliation','Monitoring','Mentoring','Code review'],b:[
+ {w:'Nov 2021 – Dec 2022',r:'Data Engineer',c:'Straive · Chennai',tags:['SQL','Python','ETL / ELT','Validation','Reconciliation','Monitoring','Mentoring','Code review'],b:[
   'Built and maintained ETL pipelines consolidating data from multiple banking systems, improving throughput by <span class="hl">30%</span>.',
   'Optimised SQL queries and workflows, improving processing efficiency by <span class="hl">25%</span> on high-volume transactional data.',
   'Implemented validation, reconciliation and monitoring frameworks supporting regulatory banking reporting.',
@@ -295,33 +296,33 @@ const jobs=[
   'Profiled, cleansed and validated data, and documented ETL workflows and data dictionaries.']}
 ];
 const projs=[
- {k:'Personal project · AWS',t:'Warehouse and e-commerce analytics pipeline',tags:['S3','Glue','PySpark','Lambda','Athena','Redshift','QuickSight','CloudWatch','Validation'],
+ {k:'Personal project · AWS',t:'Warehouse and e-commerce analytics pipeline',tags:['S3','Glue','PySpark','Python','Lambda','Athena','Redshift','QuickSight','CloudWatch','SQL','ETL / ELT','Validation','Monitoring','KPI reporting','Data visualisation'],
   steps:['S3','Glue Crawlers','Glue PySpark','Parquet','Athena · Redshift','QuickSight'],
   log:['Lambda: new orders file landed in S3, triggering run','Crawler: schemas for orders, inventory and shipments updated','Glue job: cleaned, validated and deduplicated, joins complete','Wrote date-partitioned Parquet, CloudWatch shows no errors','Athena and Redshift: top sellers, low stock and late shipments ready','QuickSight KPI dashboard refreshed for operations managers'],
   p:'Lands order, inventory and shipment data in Amazon S3, discovers schemas with Glue Crawlers and the Data Catalog, then cleans, validates, deduplicates and joins it into date-partitioned Parquet with Glue PySpark jobs. Lambda triggers runs on S3 events and CloudWatch monitors them. Athena and Redshift answer the operational questions, surfaced on QuickSight KPI dashboards.'},
- {k:'Independent project · UK retail client',t:'End-to-end analytics stack',tags:['Snowflake','dbt','Power BI','Python','Dimensional modelling','Star schema','Documentation'],big:'2 days → under 2 hours',
+ {k:'Independent project · UK retail client',t:'End-to-end analytics stack',tags:['Snowflake','dbt','Power BI','Python','SQL','ETL / ELT','Dimensional modelling','Star schema','KPI reporting','Data visualisation','Documentation','Stakeholder reporting'],big:'2 days → under 2 hours',
   steps:['REST API','Snowflake','dbt models','Power BI'],
   log:['Pulled transactions from the client API','Loaded raw tables into Snowflake','dbt built fact and dimension models, tests pass','Power BI KPIs refreshed, report ready in under 2 hours'],
   p:'Ingested transactional data via API into Snowflake, built dbt fact and dimension models and Power BI KPIs. Reporting turnaround fell from two days to under two hours, and the documentation let the client onboard a new analyst without handholding.'}
 ];
 
 const gh=[
- ['Optimizing-Deep-Learning-Integration-in-ADAS-For-Enhanced-Vehicle-Safety','Deep learning for driver assistance (ADAS)','MSc research · YOLOv5','Evaluated YOLOv5 models for vehicle detection in driver assistance systems, comparing accuracy and speed.'],
- ['fraud-detection-python','Fraud transaction detection','Python','A modular system that reads transaction data, computes distances between transactions and flags likely fraud.'],
- ['Intelligent-Activity-Detection-Model-for-Mobile-Fitness-Application','Activity detection for a fitness app','Machine learning','Identifies user activity from smartphone sensor data, from cleaning and feature extraction to model evaluation.'],
- ['netflix-movies-and-tvshows','Netflix movies and TV shows','Power BI','A dashboard on Netflix content to 2021: titles, genres, directors, countries and the shift towards TV.'],
- ['uk-roac-accident','UK road accidents','Power BI','Accidents, casualties and vehicles by year, conditions, severity and location.'],
- ['super-store-sales-report','Super store sales','Power BI','Q1 2019 performance: ratings, revenue and sales trends across product lines and branches.']
+ ['Optimizing-Deep-Learning-Integration-in-ADAS-For-Enhanced-Vehicle-Safety','Deep learning for driver assistance (ADAS)','MSc research · YOLOv5','Evaluated YOLOv5 models for vehicle detection in driver assistance systems, comparing accuracy and speed.',['Python','Deep learning','Machine learning']],
+ ['fraud-detection-python','Fraud transaction detection','Python','A modular system that reads transaction data, computes distances between transactions and flags likely fraud.',['Python']],
+ ['Intelligent-Activity-Detection-Model-for-Mobile-Fitness-Application','Activity detection for a fitness app','Machine learning','Identifies user activity from smartphone sensor data, from cleaning and feature extraction to model evaluation.',['Python','Machine learning','Validation']],
+ ['netflix-movies-and-tvshows','Netflix movies and TV shows','Power BI','A dashboard on Netflix content to 2021: titles, genres, directors, countries and the shift towards TV.',['Power BI','Data visualisation','KPI reporting']],
+ ['uk-roac-accident','UK road accidents','Power BI','Accidents, casualties and vehicles by year, conditions, severity and location.',['Power BI','Data visualisation','KPI reporting','Root-cause analysis']],
+ ['super-store-sales-report','Super store sales','Power BI','Q1 2019 performance: ratings, revenue and sales trends across product lines and branches.',['Power BI','Data visualisation','KPI reporting']]
 ];
-$('gh').innerHTML=gh.map(([r,t,k,d])=>`<a href="https://github.com/HariprasathM1611/${r}" target="_blank" rel="noopener"><span>${k}</span><strong>${t}</strong><p>${d}</p></a>`).join('');
+const renderGh=()=>{$('gh').innerHTML=gh.map(([r,t,k,d,tg])=>`<a class="${sel&&!tg.includes(sel)?'dim':''}" href="https://github.com/HariprasathM1611/${r}" target="_blank" rel="noopener"><span>${k}</span><strong>${t}</strong><p>${d}</p></a>`).join('');};
 let sel=null,tab=0;
 const renderGroups=()=>{$('groups').innerHTML=groups.map(([h,t])=>`<div class="grp"><h3>${h}</h3>${t.map(x=>`<button class="sk" type="button" aria-pressed="${sel===x}" data-s="${x}">${x}</button>`).join('')}</div>`).join('')};
-const has=(o,s)=>o.tags.some(t=>t===s||(s==='Spark'&&t==='PySpark')||(s==='Glue'&&t==='Glue'));
+const has=(o,s)=>o.tags.includes(s);
 const renderTabs=()=>{$('tabs').innerHTML=jobs.map((j,i)=>{const m=sel&&has(j,sel);return `<button class="tab${sel?(m?' match':' dim'):''}" role="tab" id="t${i}" aria-selected="${i===tab}" aria-controls="panel" data-i="${i}"><strong>${j.r}</strong><span>${j.c.split(' · ')[0]} · ${j.w.slice(-4)}</span></button>`}).join('')};
 const renderPanel=()=>{const j=jobs[tab],p=$('panel');p.setAttribute('aria-labelledby','t'+tab);p.innerHTML=`<div class="fade"><h3>${j.r}</h3><div class="co">${j.c}</div><div class="when">${j.w}</div><ul>${j.b.map(x=>`<li>${x}</li>`).join('')}</ul><div class="ptags">${j.tags.map(t=>`<span class="${t===sel?'m':''}">${t}</span>`).join('')}</div></div>`};
 const renderProjs=()=>{$('projs').innerHTML=projs.map((p,i)=>`<article class="pj${sel&&!has(p,sel)?' dim':''}"><div class="k">${p.k}</div><h3>${p.t}</h3>${p.big?`<div class="big">${p.big}</div>`:''}<p>${p.p}</p><div class="steps" id="s${i}">${p.steps.map((s,j)=>(j?'<i>→</i>':'')+`<span>${s}</span>`).join('')}</div><button class="run" type="button" data-i="${i}">▶ Run pipeline</button><div class="log" id="l${i}" aria-live="polite">Ready. Press Run to start.</div></article>`).join('')};
-const status=()=>{if(!sel){$('status').innerHTML='';return}const r=jobs.filter(j=>has(j,sel)).length,p=projs.filter(x=>has(x,sel)).length;$('status').innerHTML=`${sel}: used in ${r} role${r===1?'':'s'} and ${p} project${p===1?'':'s'}<button type="button" id="clr">Clear</button>`};
-const all=()=>{renderGroups();renderTabs();renderPanel();renderProjs();status()};
+const status=()=>{if(!sel){$('status').innerHTML='';return}const u=[...jobs.filter(j=>has(j,sel)).map(j=>j.r+' at '+j.c.split(' · ')[0]),...projs.filter(x=>has(x,sel)).map(x=>x.t),...gh.filter(g=>g[4].includes(sel)).map(g=>g[1])];$('status').innerHTML=`${sel} · used in: ${u.join(', ')}<button type="button" id="clr">Clear</button>`};
+const all=()=>{renderGh();renderGroups();renderTabs();renderPanel();renderProjs();status()};
 all();
 
 $('groups').addEventListener('click',e=>{const b=e.target.closest('.sk');if(!b)return;sel=sel===b.dataset.s?null:b.dataset.s;const first=jobs.findIndex(j=>sel&&has(j,sel));if(first>=0)tab=first;all()});
